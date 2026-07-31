@@ -1,4 +1,5 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import "./CareerCoreLanding.css";
 
 // ─── Local assets ───────────────────────────────────────────────────────────
 const imgLandingHero = "/images/landinghero.png";
@@ -194,7 +195,7 @@ const InternshipPanel = ({
 }) => (
   <div style={{ display: "flex", minHeight: "100%", background: C.navyLight }}>
     <div style={{ width: 4, background: accentColor, flexShrink: 0 }} />
-    <div style={{ padding: "56px 52px", flex: 1 }}>
+    <div className="cc-internship-panel-body" style={{ flex: 1 }}>
       <div
         style={{
           width: 46,
@@ -211,7 +212,7 @@ const InternshipPanel = ({
         {icon}
       </div>
       <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: labelColor, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>{label}</div>
-      <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 40, color: C.textPrimary, textTransform: "uppercase", lineHeight: 1.0, marginBottom: 20 }}>
+      <h3 className="cc-internship-panel-title">
         {title}
       </h3>
       <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, color: C.textSecondary, lineHeight: 1.75, marginBottom: checklist || extraContent ? 24 : 32 }}>
@@ -238,6 +239,7 @@ const InternshipPanel = ({
 
 const CheckItem = ({ text, icon }: { text: string; icon: "iso" | "faculty" | "hybrid" | "cert" }) => (
   <div
+    className="cc-check-item"
     style={{
       display: "flex",
       alignItems: "center",
@@ -263,9 +265,10 @@ const SectionTag = ({ num, label }: { num: string; label: string }) => (
   </div>
 );
 
-const PrimaryBtn = ({ label, style, onClick }: { label: string; style?: CSSProperties; onClick?: () => void }) => (
+const PrimaryBtn = ({ label, style, onClick, className }: { label: string; style?: CSSProperties; onClick?: () => void; className?: string }) => (
   <button
     onClick={onClick}
+    className={className}
     style={{
       background: C.orange,
       color: "#000",
@@ -288,9 +291,10 @@ const PrimaryBtn = ({ label, style, onClick }: { label: string; style?: CSSPrope
   </button>
 );
 
-const SecondaryBtn = ({ label, style, onClick }: { label: string; style?: CSSProperties; onClick?: () => void }) => (
+const SecondaryBtn = ({ label, style, onClick, className }: { label: string; style?: CSSProperties; onClick?: () => void; className?: string }) => (
   <button
     onClick={onClick}
+    className={className}
     style={{
       background: "transparent",
       border: `1px solid ${C.tealBright}`,
@@ -507,18 +511,12 @@ const CourseRow = ({
   isLast?: boolean;
 }) => (
   <div
+    className="cc-course-row"
     style={{
-      display: "flex",
-      alignItems: "center",
       borderBottom: isLast ? "none" : `0.667px solid ${C.borderFaint}`,
-      minHeight: 92,
-      cursor: "pointer",
-      transition: "background 0.2s",
     }}
-    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "rgba(24,155,154,0.04)")}
-    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "transparent")}
   >
-    <div style={{ width: 88, display: "flex", alignItems: "center", gap: 10, padding: "0 20px", flexShrink: 0 }}>
+    <div className="cc-course-row-num-icon">
       <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: C.textMuted, letterSpacing: "0.1em" }}>{num}</span>
       <div
         style={{
@@ -535,11 +533,11 @@ const CourseRow = ({
         <CourseIcon type={icon} />
       </div>
     </div>
-    <div style={{ flex: 1, padding: "20px 24px 20px 0", minWidth: 0 }}>
+    <div className="cc-course-row-body">
       <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 16, color: C.textPrimary, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.02em" }}>{title}</div>
       <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 12, color: C.textSecondary, lineHeight: 1.5 }}>{desc}</div>
     </div>
-    <div style={{ display: "flex", gap: 6, flexShrink: 0, padding: "0 20px 0 0" }}>
+    <div className="cc-course-row-tags">
       {tags.map((t) => (
         <span
           key={t}
@@ -560,23 +558,11 @@ const CourseRow = ({
         </span>
       ))}
     </div>
-    <div style={{ width: 130, flexShrink: 0, textAlign: "right", padding: "0 16px 0 0" }}>
+    <div className="cc-course-row-meta">
       <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 14, color: C.textPrimary }}>{duration}</div>
       <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: C.textMuted, marginTop: 2, letterSpacing: "0.05em" }}>{level}</div>
     </div>
-    <div
-      style={{
-        width: 36,
-        height: 36,
-        borderRadius: 8,
-        background: C.tealBright,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexShrink: 0,
-        marginRight: 16,
-      }}
-    >
+    <div className="cc-course-row-arrow">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
         <path d="M5 3L10 7L5 11" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -651,7 +637,7 @@ const BenefitItem = ({
   icon: "monitor" | "briefcase" | "document" | "trend" | "network" | "star";
   bg: string;
 }) => (
-  <div style={{ display: "flex", gap: 20, padding: "28px 32px", background: bg, minHeight: 148 }}>
+  <div className="cc-benefit-item" style={{ background: bg }}>
     <div style={{ display: "flex", flexDirection: "column", gap: 10, flexShrink: 0 }}>
       <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: C.tealBright, letterSpacing: "0.1em" }}>{num}</span>
       <div
@@ -712,6 +698,7 @@ const FooterContactIcon = ({ type }: { type: "location" | "phone" | "email" | "c
 // ─── Main Page ─────────────────────────────────────────────────────────────
 export default function CareerCoreLanding() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState("");
 
   const courses = [
@@ -753,7 +740,15 @@ export default function CareerCoreLanding() {
   const openModal = (course = "") => {
     setSelectedCourse(course);
     setModalOpen(true);
+    setMenuOpen(false);
   };
+
+  useEffect(() => {
+    document.body.style.overflow = modalOpen || menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [modalOpen, menuOpen]);
 
   return (
     <div style={{ background: C.navy, minHeight: "100vh", fontFamily: "'Space Grotesk', sans-serif", overflowX: "hidden" }}>
@@ -766,7 +761,6 @@ export default function CareerCoreLanding() {
         input, select { outline: none; }
         .modal-input::placeholder { color: #6a8aaa; opacity: 1; }
         .modal-input option { background: #071e4f; color: #eef3fa; }
-        .course-row:hover { background: rgba(24,155,154,0.04) !important; }
       `}</style>
 
       {/* ── NAVBAR ── */}
@@ -780,11 +774,11 @@ export default function CareerCoreLanding() {
           background: "rgba(7,30,79,0.9)",
         }}
       >
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px", height: 68, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div className="cc-nav-inner">
           <a href="#hero" style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
-            <img src={imgLogo} alt="CareerCore EduTech" style={{ height: 44, width: "auto", display: "block" }} />
+            <img src={imgLogo} alt="CareerCore EduTech" style={{ height: 40, width: "auto", display: "block" }} />
           </a>
-          <div style={{ display: "flex", gap: 36, alignItems: "center" }}>
+          <div className="cc-nav-links">
             {["Courses", "About", "Internship", "Testimonials"].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 500, fontSize: 13, color: C.textSecondary, letterSpacing: "0.02em", transition: "color 0.2s" }}
                 onMouseEnter={(e) => ((e.target as HTMLElement).style.color = C.textPrimary)}
@@ -793,12 +787,48 @@ export default function CareerCoreLanding() {
               </a>
             ))}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <a href="tel:+919154183243" style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: "'Space Grotesk', sans-serif", fontSize: 13, fontWeight: 500, color: C.textPrimary }}>
+          <div className="cc-nav-actions">
+            <a href="tel:+919154183243" className="cc-nav-phone">
               <PhoneIcon />
               +91 91541-83243
             </a>
             <button onClick={() => openModal()} style={{ background: C.orange, color: "#000", border: "none", borderRadius: 6, padding: "9px 22px", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 13, cursor: "pointer" }}>
+              Register
+            </button>
+          </div>
+          <button
+            type="button"
+            className="cc-nav-menu-btn"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
+        <div className={`cc-mobile-menu${menuOpen ? " open" : ""}`}>
+          {["Courses", "About", "Internship", "Testimonials"].map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
+              {item}
+            </a>
+          ))}
+          <div className="cc-mobile-menu-actions">
+            <a href="tel:+919154183243" className="cc-nav-phone" onClick={() => setMenuOpen(false)}>
+              <PhoneIcon />
+              +91 91541-83243
+            </a>
+            <button
+              onClick={() => openModal()}
+              style={{ background: C.orange, color: "#000", border: "none", borderRadius: 6, padding: "14px 22px", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 14, cursor: "pointer", width: "100%" }}
+            >
               Register
             </button>
           </div>
@@ -807,13 +837,13 @@ export default function CareerCoreLanding() {
 
       {/* ── HERO ── */}
       <section id="hero" style={{ position: "relative", overflow: "hidden", background: C.navy }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "80px 32px 48px", position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40, alignItems: "center" }}>
-          <div style={{ display: "flex", flexDirection: "column", paddingRight: 32 }}>
+        <div className="cc-hero-grid">
+          <div className="cc-hero-content" style={{ display: "flex", flexDirection: "column", paddingRight: 32 }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(24,155,154,0.08)", border: `0.667px solid rgba(24,155,154,0.25)`, borderRadius: 4, padding: "6px 14px", marginBottom: 24, alignSelf: "flex-start" }}>
               <div style={{ width: 6, height: 6, borderRadius: 3, background: C.tealBright }} />
               <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: C.tealBright, letterSpacing: "0.16em", textTransform: "uppercase" }}>New Batches — August 2026</span>
             </div>
-            <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 108, color: C.textPrimary, lineHeight: 0.91, textTransform: "uppercase", letterSpacing: "-0.01em", marginBottom: 32 }}>
+            <div className="cc-hero-title">
               <div>Build</div>
               <div>Skills.</div>
               <div style={{ color: C.tealBright }}>Get Hired.</div>
@@ -821,13 +851,13 @@ export default function CareerCoreLanding() {
             <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, color: C.textSecondary, lineHeight: 1.72, maxWidth: 420, marginBottom: 36 }}>
               CareerCore EduTech delivers industry-aligned training with expert mentors, live projects, and dedicated placement support — so you're job-ready from Day 1.
             </p>
-            <div style={{ display: "flex", gap: 12, marginBottom: 48 }}>
-              <PrimaryBtn label="Start for Free" style={{ padding: "13px 28px" }} onClick={() => openModal()} />
-              <SecondaryBtn label="View Programmes" onClick={() => openModal()} />
+            <div className="cc-hero-btns">
+              <PrimaryBtn label="Start for Free" className="cc-btn-full-mobile" style={{ padding: "13px 28px" }} onClick={() => openModal()} />
+              <SecondaryBtn label="View Programmes" className="cc-btn-full-mobile" onClick={() => openModal()} />
             </div>
-            <div style={{ display: "flex" }}>
-              {[{ val: "200+", label: "Expert Instructors", color: C.tealBright }, { val: "150+", label: "Hiring Partners", color: C.orange }, { val: "100%", label: "Job Assistance", color: C.tealBright }].map((s, i) => (
-                <div key={s.label} style={{ flex: 1, paddingLeft: i > 0 ? 24 : 0, paddingRight: 24, borderLeft: i > 0 ? `0.667px solid ${C.borderFaint}` : "none" }}>
+            <div className="cc-hero-stats">
+              {[{ val: "200+", label: "Expert Instructors", color: C.tealBright }, { val: "150+", label: "Hiring Partners", color: C.orange }, { val: "100%", label: "Job Assistance", color: C.tealBright }].map((s) => (
+                <div key={s.label} className="cc-hero-stat">
                   <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: 32, color: s.color, letterSpacing: "-0.02em" }}>{s.val}</div>
                   <div style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: C.textSecondary, letterSpacing: "0.08em", textTransform: "uppercase", marginTop: 4 }}>{s.label}</div>
                 </div>
@@ -835,19 +865,19 @@ export default function CareerCoreLanding() {
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div className="cc-hero-image-wrap">
             <img
               src={imgLandingHero}
               alt="CareerCore student with laptop, rocket and trophy illustrations"
-              style={{ width: "100%", maxWidth: 580, height: "auto", objectFit: "contain" }}
+              className="cc-hero-image"
             />
           </div>
         </div>
       </section>
 
       {/* ── ABOUT ── */}
-      <section id="about" style={{ padding: "96px 0", background: C.navyLight }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "center" }}>
+      <section id="about" className="cc-section" style={{ background: C.navyLight }}>
+        <div className="cc-about-grid">
           <div style={{ position: "relative" }}>
             <div style={{ position: "absolute", inset: -14, border: `0.667px solid ${C.tealGlassBorder}`, borderRadius: 12, pointerEvents: "none" }} />
             <div style={{ borderRadius: 10, overflow: "hidden", aspectRatio: "568/421" }}>
@@ -856,7 +886,7 @@ export default function CareerCoreLanding() {
           </div>
           <div>
             <SectionTag num="01" label="Who We Are" />
-            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 56, color: C.textPrimary, lineHeight: 1.0, textTransform: "uppercase", letterSpacing: "-0.02em", margin: "16px 0 24px" }}>
+            <h2 className="cc-heading-xl" style={{ margin: "16px 0 24px" }}>
               A New Standard<br /><span style={{ color: C.tealBright }}>For Career</span><br />Education
             </h2>
             <div style={{ width: 44, height: 3, background: C.teal, borderRadius: 2, marginBottom: 24 }} />
@@ -866,7 +896,7 @@ export default function CareerCoreLanding() {
             <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, color: C.textSecondary, lineHeight: 1.75, marginBottom: 32 }}>
               Our faculty are working professionals with active careers at leading companies. They bring live context, real problems, and current tools — not outdated syllabi.
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            <div className="cc-about-features">
               <CheckItem text="ISO Certified Institute" icon="iso" />
               <CheckItem text="Industry Expert Faculty" icon="faculty" />
               <CheckItem text="Hybrid Learning Model" icon="hybrid" />
@@ -877,12 +907,12 @@ export default function CareerCoreLanding() {
       </section>
 
       {/* ── WHY CAREEERCORE ── */}
-      <section id="why" style={{ padding: "96px 0", background: C.navy }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, marginBottom: 56, alignItems: "end" }}>
+      <section id="why" className="cc-section" style={{ background: C.navy }}>
+        <div className="cc-container">
+          <div className="cc-why-header">
             <div>
               <SectionTag num="02" label="Why CareerCore" />
-              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 56, color: C.textPrimary, lineHeight: 1.0, textTransform: "uppercase", letterSpacing: "-0.02em", marginTop: 16 }}>
+              <h2 className="cc-heading-xl" style={{ marginTop: 16 }}>
                 Designed to Get <span style={{ color: C.orange }}>You Hired</span>
               </h2>
             </div>
@@ -892,7 +922,7 @@ export default function CareerCoreLanding() {
               </p>
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+          <div className="cc-why-grid">
             {whyUs.map((item) => (
               <WhyFeatureCard key={item.num} {...item} />
             ))}
@@ -901,12 +931,12 @@ export default function CareerCoreLanding() {
       </section>
 
       {/* ── COURSES ── */}
-      <section id="courses" style={{ padding: "96px 0", background: C.navyLight }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 80, alignItems: "flex-end", marginBottom: 52 }}>
+      <section id="courses" className="cc-section" style={{ background: C.navyLight }}>
+        <div className="cc-container">
+          <div className="cc-courses-header">
             <div>
               <SectionTag num="03" label="Programmes" />
-              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 56, color: C.textPrimary, lineHeight: 1.0, textTransform: "uppercase", letterSpacing: "-0.02em", marginTop: 16 }}>
+              <h2 className="cc-heading-xl" style={{ marginTop: 16 }}>
                 <span style={{ color: C.textPrimary }}>Choose</span>{" "}
                 <span style={{ color: C.orange }}>Your</span>
                 <br />
@@ -926,9 +956,9 @@ export default function CareerCoreLanding() {
       </section>
 
       {/* ── TEAL BAND ── */}
-      <section style={{ background: C.teal, padding: "28px 0" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", gap: 48 }}>
+      <section style={{ background: C.teal }}>
+        <div className="cc-teal-band-inner">
+          <div className="cc-teal-band-stats">
             {[
               { val: "200+", label: "Expert Instructors" },
               { val: "150+", label: "Hiring Partners" },
@@ -941,17 +971,18 @@ export default function CareerCoreLanding() {
               </div>
             ))}
           </div>
-          <p style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, color: "rgba(255,255,255,0.9)", maxWidth: 280, lineHeight: 1.65, fontStyle: "italic" }}>
+          <p className="cc-teal-band-quote" style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, color: "rgba(255,255,255,0.9)", maxWidth: 280, lineHeight: 1.65, fontStyle: "italic" }}>
             "Where skills meet opportunity — every single day."
           </p>
         </div>
       </section>
 
       {/* ── INTERNSHIP & CERTIFICATION ── */}
-      <section id="internship" style={{ padding: "96px 0", background: C.navy }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
+      <section id="internship" className="cc-section" style={{ background: C.navy }}>
+        <div className="cc-container">
           <SectionTag num="04" label="Internship & Certification" />
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0, marginTop: 28, border: `0.667px solid ${C.cardBorder}`, borderRadius: 16, overflow: "hidden" }}>
+          <div className="cc-internship-grid">
+            <div className="cc-internship-panel-wrap">
             <InternshipPanel
               accentColor={C.orange}
               labelColor={C.orange}
@@ -973,7 +1004,8 @@ export default function CareerCoreLanding() {
               }
               button={<OrangeOutlineBtn label="Apply for Internship" onClick={() => openModal()} />}
             />
-            <div style={{ borderLeft: `0.667px solid ${C.cardBorder}` }}>
+            </div>
+            <div className="cc-internship-panel-wrap">
               <InternshipPanel
                 accentColor={C.tealBright}
                 labelColor={C.tealBright}
@@ -988,7 +1020,7 @@ export default function CareerCoreLanding() {
                 }
                 button={<TealSolidBtn label="Get Certified" onClick={() => openModal()} />}
                 extraContent={
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 36 }}>
+                  <div className="cc-cert-grid">
                     {certifications.map((cert) => (
                       <div key={cert.name} style={{ border: `0.667px solid rgba(255,255,255,0.1)`, borderRadius: 8, padding: "12px 14px", background: "rgba(7,30,79,0.45)" }}>
                         <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 14, color: C.textPrimary, marginBottom: 4 }}>{cert.name}</div>
@@ -1004,12 +1036,12 @@ export default function CareerCoreLanding() {
       </section>
 
       {/* ── STUDENT BENEFITS ── */}
-      <section id="benefits" style={{ padding: "96px 0", background: C.navyLight }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 52 }}>
+      <section id="benefits" className="cc-section" style={{ background: C.navyLight }}>
+        <div className="cc-container">
+          <div className="cc-benefits-header">
             <div>
               <SectionTag num="05" label="Student Benefits" />
-              <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 56, color: C.textPrimary, lineHeight: 1.0, textTransform: "uppercase", letterSpacing: "-0.02em", marginTop: 16 }}>
+              <h2 className="cc-heading-xl" style={{ marginTop: 16 }}>
                 A Complete<br /><span style={{ color: C.tealBright }}>Career Ecosystem</span>
               </h2>
             </div>
@@ -1018,15 +1050,9 @@ export default function CareerCoreLanding() {
               <ArrowRightIcon />
             </button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", borderRadius: 16, overflow: "hidden", border: `0.667px solid ${C.cardBorder}` }}>
-            {benefits.map((b, i) => (
-              <div
-                key={b.num}
-                style={{
-                  borderRight: i % 2 === 0 ? `0.667px solid ${C.borderFaint}` : undefined,
-                  borderBottom: i < 4 ? `0.667px solid ${C.borderFaint}` : undefined,
-                }}
-              >
+          <div className="cc-benefits-grid">
+            {benefits.map((b) => (
+              <div key={b.num} className="cc-benefit-cell">
                 <BenefitItem {...b} />
               </div>
             ))}
@@ -1035,15 +1061,15 @@ export default function CareerCoreLanding() {
       </section>
 
       {/* ── CTA ── */}
-      <section style={{ padding: "96px 0", background: C.teal }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 52 }}>
+      <section className="cc-section" style={{ background: C.teal }}>
+        <div className="cc-container">
+          <div className="cc-cta-tagline">
             <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.2)" }} />
-            <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "rgba(255,255,255,0.9)", letterSpacing: "0.14em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Next Batch · August 5, 2026 · Limited Seats</span>
+            <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: "rgba(255,255,255,0.9)", letterSpacing: "0.14em", textTransform: "uppercase" }}>Next Batch · August 5, 2026 · Limited Seats</span>
             <div style={{ flex: 1, height: 1, background: "rgba(255,255,255,0.2)" }} />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 80, alignItems: "center" }}>
-            <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 900, fontSize: 88, color: C.textPrimary, lineHeight: 0.95, textTransform: "uppercase", letterSpacing: "-0.02em" }}>
+          <div className="cc-cta-grid">
+            <h2 className="cc-heading-cta">
               Your Career<br /><span style={{ color: C.orange }}>Starts With</span><br />One Decision.
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -1068,8 +1094,8 @@ export default function CareerCoreLanding() {
 
       {/* ── FOOTER ── */}
       <footer style={{ background: C.navyLight, padding: "60px 0 0" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 32px" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "440px 1fr 1fr", gap: 40, paddingBottom: 40 }}>
+        <div className="cc-container">
+          <div className="cc-footer-grid">
             <div>
               <a href="#hero" style={{ display: "inline-block", marginBottom: 18 }}>
                 <img src={imgLogo} alt="CareerCore EduTech" style={{ height: 44, width: "auto", display: "block" }} />
@@ -1102,29 +1128,17 @@ export default function CareerCoreLanding() {
                 </div>
               ))}
               <button
+                type="button"
                 onClick={() => openModal()}
-                style={{
-                  marginTop: 12,
-                  background: C.tealBright,
-                  border: "none",
-                  borderRadius: 6,
-                  padding: "12px 0",
-                  fontFamily: "'Space Grotesk', sans-serif",
-                  fontWeight: 700,
-                  fontSize: 13,
-                  color: "#fff",
-                  cursor: "pointer",
-                  width: 238,
-                  textAlign: "center",
-                }}
+                className="cc-footer-counsel-btn"
               >
                 Book Free Counseling
               </button>
             </div>
           </div>
-          <div style={{ borderTop: `0.667px solid ${C.borderFaint}`, padding: "22px 0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div className="cc-footer-bottom">
             <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 12, color: C.textMuted }}>© 2026 CareerCore Edutech Pvt. Ltd. — All rights reserved.</span>
-            <div style={{ display: "flex", gap: 24 }}>
+            <div className="cc-footer-legal">
               {["Privacy Policy", "Terms of Service", "Refund Policy"].map((item) => (
                 <a key={item} href="#" style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 12, color: C.textMuted, transition: "color 0.2s" }}
                   onMouseEnter={(e) => ((e.target as HTMLElement).style.color = C.textSecondary)}
@@ -1167,17 +1181,7 @@ export default function CareerCoreLanding() {
             </div>
 
             <div style={{ textAlign: "center", marginBottom: 28 }}>
-              <h2
-                style={{
-                  fontFamily: "'Barlow Condensed', sans-serif",
-                  fontWeight: 900,
-                  fontSize: 38,
-                  color: C.textPrimary,
-                  textTransform: "uppercase",
-                  lineHeight: 1.05,
-                  letterSpacing: "0.02em",
-                }}
-              >
+              <h2 className="cc-modal-title">
                 Begin Your
                 <br />
                 Career
@@ -1192,7 +1196,7 @@ export default function CareerCoreLanding() {
                 <label style={modalLabelStyle}>Full Name</label>
                 <input type="text" placeholder="Your full name" className="modal-input" style={modalFieldStyle} />
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div className="cc-modal-form-row">
                 <div>
                   <label style={modalLabelStyle}>Phone</label>
                   <input type="tel" placeholder="10-digit number" className="modal-input" style={modalFieldStyle} />
